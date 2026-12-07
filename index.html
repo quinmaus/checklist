@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-app="checklist">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Checklist · CM Apps</title>
   <script src="config.js" defer></script>
-  <script src="session.js" defer></script>
-  <script src="checklist.js?v=admin1" defer></script>
+  <script src="session.js?v=phase1" defer></script>
+  <script src="checklist.js?v=phase1" defer></script>
   <script src="admin.js?v=admin1" defer></script>
   <style>
     :root { font-family: system-ui, sans-serif; color-scheme: dark; color: #f5f4ff; background: #121020; }
@@ -29,6 +29,10 @@
     ul { list-style: none; margin: 0; padding: 0; }
     li { border-top: 1px solid #514668; padding: .7rem 0; justify-content: space-between; }
     li label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    #tasks li { flex-wrap: wrap; justify-content: flex-start; }
+    #tasks li label:first-child { flex-basis: 100%; }
+    #tasks li input[type="date"] { max-width: 100%; }
+    #tasks li:focus { outline: 2px solid #d9ccff; outline-offset: 3px; }
     input:checked + span { text-decoration: line-through; color: #bfb3d5; }
     li button { background: transparent; color: #e5d8ff; }
     :focus-visible { outline: 2px solid #efddff; outline-offset: 3px; }
@@ -45,6 +49,7 @@
   <main>
     <header>
       <a href="https://login.charlesmaus.com/">CM Apps</a>
+      <a href="https://login.charlesmaus.com/?add=1">Quick Add</a>
       <h1>My checklist</h1>
       <p id="account">Sign in with your Google account to open your personal checklist.</p>
       <button id="sign-in" type="button" hidden>Continue with Google</button>

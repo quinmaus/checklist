@@ -14,6 +14,7 @@ const removalPanel = document.getElementById("removal-panel");
 const removalsList = document.getElementById("removals");
 let busy = false;
 let rendered = "";
+let requestedTask;
 
 function setBusy(value) {
   busy = value;
@@ -31,6 +32,15 @@ function render({ tasks, removals = [] }) {
   }
   const done = tasks.filter(task => task.done).length;
   status.textContent = tasks.length ? done + " of " + tasks.length + " complete" : "Add a task to start your checklist.";
+  if (requestedTask) {
+    const row = Array.from(list.children).find(item => item.dataset.id === requestedTask);
+    if (row) {
+      row.tabIndex = -1;
+      row.focus();
+      row.scrollIntoView({ block: "center" });
+    } else status.textContent = "That task is unavailable.";
+    requestedTask = null;
+  }
 }
 
 function renderTasks(tasks) {
@@ -53,7 +63,21 @@ function renderTasks(tasks) {
     remove.textContent = "Remove";
     remove.setAttribute("aria-label", "Remove " + task.title);
     remove.addEventListener("click", () => save("remove", task.id, remove));
-    row.append(label, remove);
+    const due = document.createElement("input");
+    due.type = "date";
+    due.value = task.due || "";
+    due.setAttribute("aria-label", "Due date for " + task.title);
+    due.addEventListener("change", () =>
+      save("due", { id: task.id, due: due.value }, due, task.id));
+    const deadline = document.createElement("label");
+    deadline.append("Due date ", due);
+    row.append(label, deadline, remove);
+    if (task.messageId) {
+      const source = document.createElement("a");
+      source.href = "https://messaging.charlesmaus.com/?" + new URLSearchParams({ message: task.messageId });
+      source.textContent = "Open source message";
+      row.append(source);
+    }
     list.append(row);
   }
 }
@@ -159,6 +183,7 @@ cmSession.load().then(session => {
   document.getElementById("account").textContent = "Signed in as " + session.email;
   signOut.hidden = false;
   panel.hidden = false;
+  requestedTask = new URLSearchParams(location.search).get("task");
   if (session.admin) window.checklistAdmin.enable();
   loadTasks();
   setInterval(refreshChecklist, 60000);
