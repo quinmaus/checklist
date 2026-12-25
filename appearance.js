@@ -5,7 +5,7 @@
 window.cmLayout = (() => {
   const cacheKey = "cm-apps.layout";
   const links = { today: "Today", cal: "Calendar", checklist: "Checklist", messaging: "Messages", schedule: "Schedule", forms: "Forms",
-    email: "Email", motivation: "Motivation", sites: "Sites", inventory: "Home Inventory", focus: "Focus", countdowns: "Countdowns", home: "Home & Errands", recipes: "Recipes", money: "Money",
+    email: "Email", motivation: "Motivation", sites: "Sites", inventory: "Home Inventory", cars: "Car care", focus: "Focus", countdowns: "Countdowns", home: "Home & Errands", recipes: "Recipes", money: "Money",
     planning: "Notes", school: "School", flashcards: "Flashcards", projects: "Projects", games: "Games", document: "Document", spreadsheet: "Spreadsheet", presentation: "Presentation", pdf: "PDF tools", video: "Video", diagrams: "Diagrams", citations: "Citations" };
   const addLink = "Quick Add";
   const moreLink = "More";
@@ -91,6 +91,10 @@ window.cmLayout = (() => {
       { id: "mine", title: "Your pages", find: "#mine", fixed: true },
       { id: "all", title: "Everyone’s published pages (owner only)", find: "#all", fixed: true }] }],
     inventory: [],
+    cars: [{ id: "page", title: "Page", within: "#blocks", blocks: [
+      { id: "reminders", title: "Coming up", find: '[data-block="reminders"]' },
+      { id: "costs", title: "Costs and mileage", find: '[data-block="costs"]' },
+      { id: "log", title: "Gas and service log", find: '[data-block="log"]', fixed: true }] }],
     focus: [
       { id: "page", title: "Page", within: "#workspace", blocks: [
         { id: "timer", title: "Timer", find: ".focus-timer", fixed: true },
@@ -179,6 +183,9 @@ window.cmLayout = (() => {
       { id: "color", title: "New pages start in", normal: "green", choices: { green: "Green", blue: "Blue", purple: "Purple", pink: "Pink", red: "Red", orange: "Orange", gray: "Gray" } }],
     inventory: [
       { id: "order", title: "Item order", normal: "name", choices: { name: "Name", location: "Location", category: "Category" } }],
+    cars: [
+      { id: "money", title: "“Add to Money” starts", normal: "on", choices: { on: "On", off: "Off" } },
+      { id: "period", title: "Costs cover", normal: "year", choices: { year: "This year", twelve: "The past 12 months", all: "All time" } }],
     focus: [
       { id: "minutes", title: "Timer starts at", normal: "25", choices: { 15: "15 minutes", 25: "25 minutes", 45: "45 minutes", 60: "1 hour" } },
       { id: "rest", title: "Breaks last", normal: "5", choices: { 5: "5 minutes", 10: "10 minutes", 15: "15 minutes" } }],
@@ -895,7 +902,7 @@ window.cmLayout = (() => {
     const requestNotice = document.getElementById("invite-request-notice");
     const requestNames = { cal: "Calendar", checklist: "Checklist", messaging: "Messages", schedule: "Schedule", forms: "Forms",
       files: "Files", email: "Email", motivation: "Motivation", sites: "Sites", planning: "Notes & Routines", school: "School", flashcards: "Flashcards", projects: "Projects",
-      money: "Money Tracker", spaces: "Group Spaces", home: "Home & Errands", recipes: "Recipes & Meals", inventory: "Home Inventory", focus: "Focus", countdowns: "Countdowns", games: "Games", document: "Document", spreadsheet: "Spreadsheet", presentation: "Presentation", pdf: "PDF tools", video: "Video", diagrams: "Diagrams", citations: "Citations" };
+      money: "Money Tracker", spaces: "Group Spaces", home: "Home & Errands", recipes: "Recipes & Meals", inventory: "Home Inventory", cars: "Car care", focus: "Focus", countdowns: "Countdowns", games: "Games", document: "Document", spreadsheet: "Spreadsheet", presentation: "Presentation", pdf: "PDF tools", video: "Video", diagrams: "Diagrams", citations: "Citations" };
     let appRequests = [];
     let openedFromLink = false;
     function showRejectionNotice() {
