@@ -6,7 +6,7 @@ window.cmLayout = (() => {
   const cacheKey = "cm-apps.layout";
   const links = { today: "Apps", cal: "Calendar", checklist: "Checklist", messaging: "Messages", schedule: "Schedule", forms: "Forms", boxoffice: "Box office",
     email: "Email", motivation: "Motivation", sites: "Sites", inventory: "Home Inventory", checkout: "Checkout", letters: "Letters to file", shop: "Shop", cars: "Car care", focus: "Focus", countdowns: "Countdowns", memories: "Memory jar", home: "Home & Errands", recipes: "Recipes", money: "Money",
-    planning: "Notes", meetings: "Meeting notes", school: "School", flashcards: "Flashcards", projects: "Projects", resume: "Resume builder", games: "Games", booth: "Photo booth", document: "Document", spreadsheet: "Spreadsheet", presentation: "Presentation", pdf: "PDF tools", scanner: "Scanner", photo: "Photo editor", video: "Video", audio: "Audio studio", podcast: "Podcast", beats: "Beat maker", diagrams: "Diagrams", citations: "Citations" };
+    planning: "Notes", meetings: "Meeting notes", school: "School", flashcards: "Flashcards", projects: "Projects", resume: "Resume builder", games: "Games", serving: "Now serving", booth: "Photo booth", document: "Document", spreadsheet: "Spreadsheet", presentation: "Presentation", pdf: "PDF tools", scanner: "Scanner", photo: "Photo editor", video: "Video", audio: "Audio studio", podcast: "Podcast", beats: "Beat maker", diagrams: "Diagrams", citations: "Citations" };
   const addLink = "Quick Add";
   const moreLink = "More";
   const suiteLink = "Suite";
@@ -151,6 +151,9 @@ window.cmLayout = (() => {
     booth: [{ id: "page", title: "Page", within: "#library", blocks: [
       { id: "booths", title: "Your booths", find: "#booths", fixed: true },
       { id: "start", title: "How it works", find: "#how" }] }],
+    serving: [{ id: "page", title: "Page", within: "#library", blocks: [
+      { id: "start", title: "Start a line", find: "#start", fixed: true },
+      { id: "lines", title: "Your lines", find: "#lines", fixed: true }] }],
     flashcards: [{ id: "page", title: "Page", within: "#library", blocks: [
       { id: "due", title: "Ready to study", find: ".cards-due" },
       { id: "decks", title: "Your decks", find: ".cards-decks", fixed: true }] }],
@@ -262,6 +265,8 @@ window.cmLayout = (() => {
       { id: "level", title: "Solo games start at", normal: "easy", choices: { easy: "Easy", medium: "Medium", hard: "Hard" } }],
     booth: [
       { id: "theme", title: "New booths start with", normal: "classic", choices: { classic: "Classic", disco: "Disco", birthday: "Birthday", garden: "Garden", film: "Film", comic: "Comic", space: "Space", winter: "Winter" } }],
+    serving: [
+      { id: "size", title: "New lines ask for group sizes", normal: "off", choices: { off: "No", on: "Yes" } }],
     flashcards: [
       { id: "round", title: "Cards in a round", normal: "20", choices: { 10: "10", 20: "20", 50: "50", all: "All" } },
       { id: "side", title: "Studying shows first", normal: "front", choices: { front: "The front", back: "The back" } },
@@ -1115,7 +1120,7 @@ window.cmConfetti = (() => {
     const requestNotice = document.getElementById("invite-request-notice");
     const requestNames = { cal: "Calendar", checklist: "Checklist", messaging: "Messages", schedule: "Schedule", forms: "Forms", boxoffice: "Box office",
       files: "Files", email: "Email", motivation: "Motivation", sites: "Sites", planning: "Notes & Routines", meetings: "Meeting notes", school: "School", flashcards: "Flashcards", projects: "Projects", resume: "Resume builder",
-      money: "Money Tracker", spaces: "Group Spaces", home: "Home & Errands", recipes: "Recipes & Meals", inventory: "Home Inventory", checkout: "Checkout", letters: "Letters to file", shop: "Shop", cars: "Car care", focus: "Focus", countdowns: "Countdowns", memories: "Memory jar", games: "Games", booth: "Photo booth", document: "Document", spreadsheet: "Spreadsheet", presentation: "Presentation", pdf: "PDF tools", scanner: "Scanner", photo: "Photo editor", video: "Video", audio: "Audio studio", podcast: "Podcast", beats: "Beat maker", diagrams: "Diagrams", citations: "Citations" };
+      money: "Money Tracker", spaces: "Group Spaces", home: "Home & Errands", recipes: "Recipes & Meals", inventory: "Home Inventory", checkout: "Checkout", letters: "Letters to file", shop: "Shop", cars: "Car care", focus: "Focus", countdowns: "Countdowns", memories: "Memory jar", games: "Games", serving: "Now serving", booth: "Photo booth", document: "Document", spreadsheet: "Spreadsheet", presentation: "Presentation", pdf: "PDF tools", scanner: "Scanner", photo: "Photo editor", video: "Video", audio: "Audio studio", podcast: "Podcast", beats: "Beat maker", diagrams: "Diagrams", citations: "Citations" };
     let appRequests = [];
     let openedFromLink = false;
     function showRejectionNotice() {
