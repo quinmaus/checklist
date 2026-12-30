@@ -6,12 +6,12 @@ window.cmLayout = (() => {
   const cacheKey = "cm-apps.layout";
   const links = { today: "Apps", cal: "Calendar", checklist: "Checklist", messaging: "Messages", walkie: "Walkie-talkie", schedule: "Schedule", kiosk: "Kiosk", forms: "Forms", boxoffice: "Box office",
     email: "Email", motivation: "Motivation", sites: "Sites", inventory: "Home Inventory", checkout: "Checkout", letters: "Letters to file", shop: "Shop", cars: "Car care", focus: "Focus", countdowns: "Countdowns", guestbook: "Guest book", memories: "Memory jar", home: "Home & Errands", recipes: "Recipes", money: "Money",
-    planning: "Notes", meetings: "Meeting notes", school: "School", flashcards: "Flashcards", projects: "Projects", resume: "Resume builder", games: "Games", songs: "Song requests", scoreboard: "Scoreboard", serving: "Now serving", booth: "Photo booth", document: "Document", spreadsheet: "Spreadsheet", presentation: "Presentation", pdf: "PDF tools", convert: "File converter", scanner: "Scanner", compare: "Compare", photo: "Photo editor", video: "Video", audio: "Audio studio", podcast: "Podcast", beats: "Beat maker", diagrams: "Diagrams", citations: "Citations" };
+    planning: "Notes", meetings: "Meeting notes", school: "School", flashcards: "Flashcards", projects: "Projects", resume: "Resume builder", games: "Games", songs: "Song requests", scoreboard: "Scoreboard", serving: "Now serving", booth: "Photo booth", document: "Document", spreadsheet: "Spreadsheet", presentation: "Presentation", pdf: "PDF tools", convert: "File converter", scanner: "Scanner", compare: "Compare", photo: "Photo editor", palettes: "Color palettes", video: "Video", audio: "Audio studio", podcast: "Podcast", beats: "Beat maker", diagrams: "Diagrams", citations: "Citations" };
   const addLink = "Quick Add";
   const moreLink = "More";
   const suiteLink = "Suite";
   // The apps under Suite in the original design.
-  const suiteApps = ["document", "spreadsheet", "presentation", "pdf", "convert", "scanner", "compare", "photo", "video", "audio", "podcast", "beats"];
+  const suiteApps = ["document", "spreadsheet", "presentation", "pdf", "convert", "scanner", "compare", "photo", "palettes", "video", "audio", "podcast", "beats"];
   const fonts = {
     system: 'system-ui, -apple-system, "Segoe UI", sans-serif',
     humanist: 'Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", sans-serif',
@@ -186,6 +186,9 @@ window.cmLayout = (() => {
       { id: "saved", title: "Your scans", find: "#saved-scans", fixed: true }] }],
     compare: [{ id: "page", title: "Page", within: "#home", blocks: [
       { id: "start", title: "See what changed", find: "#start-compare", fixed: true }] }],
+    palettes: [{ id: "page", title: "Page", within: "#home", blocks: [
+      { id: "start", title: "Make a palette", find: "#start-palette", fixed: true },
+      { id: "saved", title: "Your palettes", find: "#saved-palettes", fixed: true }] }],
     photo: [{ id: "page", title: "Page", within: "#home", blocks: [
       { id: "start", title: "Open a photo", find: "#start-photo", fixed: true },
       { id: "saved", title: "Your photos", find: "#saved-photos", fixed: true }] }],
@@ -323,6 +326,8 @@ window.cmLayout = (() => {
     compare: [
       { id: "view", title: "Results open", normal: "side", choices: { side: "Side by side", one: "In one column" } },
       { id: "unchanged", title: "Paragraphs that stayed the same are", normal: "show", choices: { show: "Shown", hide: "Hidden" } }],
+    palettes: [
+      { id: "count", title: "Colors picked from a photo", normal: "5", choices: { 3: "3", 4: "4", 5: "5", 6: "6", 7: "7", 8: "8" } }],
     photo: [
       { id: "size", title: "Finished photos are", normal: "same", choices: { same: "Full size", 1920: "Medium, 1920 pixels at most", 1280: "Small, 1280 pixels at most" } },
       { id: "words", title: "New text looks", normal: "shadow", choices: { shadow: "With a shadow", plain: "Plain", outline: "With an outline", box: "On a box" } }],
@@ -1163,7 +1168,7 @@ window.cmConfetti = (() => {
     const requestNotice = document.getElementById("invite-request-notice");
     const requestNames = { cal: "Calendar", checklist: "Checklist", messaging: "Messages", walkie: "Walkie-talkie", schedule: "Schedule", kiosk: "Kiosk", forms: "Forms", boxoffice: "Box office",
       files: "Files", email: "Email", motivation: "Motivation", sites: "Sites", planning: "Notes & Routines", meetings: "Meeting notes", school: "School", flashcards: "Flashcards", projects: "Projects", resume: "Resume builder",
-      money: "Money Tracker", spaces: "Group Spaces", home: "Home & Errands", recipes: "Recipes & Meals", inventory: "Home Inventory", checkout: "Checkout", letters: "Letters to file", shop: "Shop", cars: "Car care", focus: "Focus", countdowns: "Countdowns", guestbook: "Guest book", memories: "Memory jar", games: "Games", songs: "Song requests", scoreboard: "Scoreboard", serving: "Now serving", booth: "Photo booth", document: "Document", spreadsheet: "Spreadsheet", presentation: "Presentation", pdf: "PDF tools", convert: "File converter", scanner: "Scanner", compare: "Compare", photo: "Photo editor", video: "Video", audio: "Audio studio", podcast: "Podcast", beats: "Beat maker", diagrams: "Diagrams", citations: "Citations" };
+      money: "Money Tracker", spaces: "Group Spaces", home: "Home & Errands", recipes: "Recipes & Meals", inventory: "Home Inventory", checkout: "Checkout", letters: "Letters to file", shop: "Shop", cars: "Car care", focus: "Focus", countdowns: "Countdowns", guestbook: "Guest book", memories: "Memory jar", games: "Games", songs: "Song requests", scoreboard: "Scoreboard", serving: "Now serving", booth: "Photo booth", document: "Document", spreadsheet: "Spreadsheet", presentation: "Presentation", pdf: "PDF tools", convert: "File converter", scanner: "Scanner", compare: "Compare", photo: "Photo editor", palettes: "Color palettes", video: "Video", audio: "Audio studio", podcast: "Podcast", beats: "Beat maker", diagrams: "Diagrams", citations: "Citations" };
     let appRequests = [];
     let openedFromLink = false;
     function showRejectionNotice() {
